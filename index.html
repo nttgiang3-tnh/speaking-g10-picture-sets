@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking Test Practice — Grade 10 Picture Sets</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#eef4f8; --card:#ffffff; --ink:#1e293b; --muted:#5b6b7c;
+    --primary:#1d6fb8; --primary-dark:#155a94; --accent:#0e7490;
+    --soft:#e3eff8; --soft2:#eef7f2; --line:#d7e3ec; --gold:#b45309;
+    --good:#15803d; --danger:#b91c1c;
+  }
+  html,body{height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); font-size:1.15rem; line-height:1.55; overflow:hidden}
+  header{height:60px;background:#fff;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:12px;padding:0 16px;position:fixed;top:0;left:0;right:0;z-index:10}
+  header .brand{font-weight:800;font-size:1.15rem;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .spacer{flex:1}
+  main{position:fixed;top:60px;bottom:46px;left:0;right:0}
+  footer{position:fixed;bottom:0;left:0;right:0;height:46px;background:#fff;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;padding:4px 12px;
+    font-size:.82rem;color:var(--muted);text-align:center;z-index:10}
+  .screen{display:none;height:100%;overflow-y:auto;padding:20px 16px 28px}
+  .screen.active{display:block}
+  .wrap{max-width:920px;margin:0 auto}
+  h1{font-size:1.9rem;line-height:1.25;margin:6px 0 8px}
+  h2{font-size:1.45rem;margin:18px 0 8px}
+  h3{font-size:1.2rem;margin:16px 0 6px;color:var(--accent)}
+  p{margin:6px 0}
+  .sub{color:var(--muted);font-size:1.15rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px;margin:14px 0;box-shadow:0 2px 8px rgba(30,41,59,.06)}
+  .btn{display:inline-block;border:none;cursor:pointer;border-radius:12px;
+    font-size:1.15rem;font-weight:700;padding:13px 22px;margin:6px 6px 6px 0;
+    background:var(--primary);color:#fff;text-decoration:none}
+  .btn:hover{background:var(--primary-dark)}
+  .btn.ghost{background:#fff;color:var(--primary);border:2px solid var(--primary)}
+  .btn.ghost:hover{background:var(--soft)}
+  .btn.small{font-size:1rem;padding:9px 16px}
+  .btn.teal{background:var(--accent)}
+  .btn.teal:hover{background:#0b5f75}
+  .btn.warn{background:#fff;color:var(--danger);border:2px solid var(--danger)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .entry{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);
+    border-radius:16px;padding:22px;margin:12px 0;cursor:pointer;box-shadow:0 2px 8px rgba(30,41,59,.06)}
+  .entry:hover{border-color:var(--primary)}
+  .entry .t{font-size:1.5rem;font-weight:800;color:var(--primary)}
+  .entry .d{font-size:1.15rem;color:var(--muted);margin-top:4px}
+  .steps{counter-reset:step}
+  .steps li{list-style:none;margin:10px 0;padding-left:38px;position:relative;font-size:1.15rem}
+  .steps li::before{counter-increment:step;content:counter(step);
+    position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+    background:var(--primary);color:#fff;font-weight:800;text-align:center;line-height:28px;font-size:1rem}
+  .banner{background:#fff8e6;border:2px solid #f2d492;border-radius:16px;padding:16px 18px;margin:14px 0;font-size:1.2rem}
+  .taskbox{background:var(--soft2);border-left:5px solid var(--accent);border-radius:10px;
+    padding:14px 16px;font-size:1.3rem;font-weight:600;margin:14px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  .pic{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(30,41,59,.06)}
+  .pic img{display:block;width:100%;height:auto}
+  .pic .num{font-weight:800;color:var(--primary);padding:8px 12px 0;font-size:1.1rem}
+  .pic .cap{padding:2px 12px 12px;font-size:1.15rem;color:var(--ink)}
+  .pic .cap.hidden{display:none}
+  .timers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .timerbox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .timerbox h3{margin-top:0}
+  .timer{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1.1}
+  .timer.low{color:var(--danger)}
+  .timer.ok{color:var(--good)}
+  .tstatus{min-height:1.6em;font-size:1.05rem;font-weight:600;margin:6px 0}
+  .dlg{margin:10px 0}
+  .turn{margin:8px 0;padding:11px 14px;border-radius:12px;font-size:1.15rem;max-width:92%}
+  .turn.A{background:var(--soft);margin-right:auto}
+  .turn.B{background:#fdf3e3;margin-left:auto}
+  .turn.C{background:#eef7f2;margin-right:auto}
+  .turn.D{background:#f3e8fd;margin-left:auto}
+  .turn b{display:block;font-size:.95rem;color:var(--muted);margin-bottom:2px}
+  .hidden{display:none}
+  .lang h4{font-size:1.15rem;margin:12px 0 2px;color:var(--ink)}
+  .lang ul{margin:2px 0 6px 22px}
+  .lang li{margin:3px 0;font-size:1.12rem}
+  .crit{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+  .crit .ct{font-size:1.2rem;font-weight:700}
+  .crit .cd{color:var(--muted);font-size:1.05rem;margin:4px 0 10px}
+  .seg{display:inline-block;border:2px solid var(--primary);border-radius:10px;overflow:hidden;margin-right:8px}
+  .seg button{border:none;background:#fff;color:var(--primary);font-size:1.05rem;font-weight:700;padding:9px 18px;cursor:pointer}
+  .seg button.on{background:var(--primary);color:#fff}
+  .score{font-size:2.2rem;font-weight:800;text-align:center;margin:10px 0}
+  .score small{font-size:1.2rem;color:var(--muted)}
+  .advice{background:var(--soft2);border-left:5px solid var(--good);border-radius:10px;padding:14px 16px;font-size:1.2rem;font-weight:600;margin:12px 0}
+  .navrow{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
+  .toplink{font-size:1rem;color:var(--muted)}
+  .scrollbtn{position:fixed;right:16px;bottom:60px;z-index:20;width:48px;height:48px;border-radius:50%;
+    border:2px solid var(--primary);background:#fff;color:var(--primary);font-size:1.4rem;font-weight:800;
+    cursor:pointer;box-shadow:0 2px 8px rgba(30,41,59,.25)}
+  @media (max-width:640px){
+    h1{font-size:1.55rem}
+    .grid{grid-template-columns:1fr}
+    .timers{grid-template-columns:1fr}
+    .timer{font-size:2.2rem}
+    footer{font-size:.72rem}
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">Speaking Test — Grade 10 Picture Sets</span>
+  <span class="spacer"></span>
+  <button class="btn ghost small" onclick="goHome()">Home</button>
+</header>
+<main id="main"></main>
+<button class="scrollbtn" id="scrollBtn" onclick="scrollToggle()" title="Scroll">&#8595;</button>
+<footer>✍️ Created by Mrs. Thanh Giang — Giáo viên tiếng Anh, Trường THPT Chuyên Thoại Ngọc Hầu, tỉnh An Giang</footer>
+<script>
+const UNITS = [{"desc": "6 pictures: a family cleaning, cooking, eating, studying, gardening and playing football together.", "id": "u1", "model": [{"s": "A", "t": "Picture 1: In the first picture, I can see a family cleaning the house together. The mother is spraying water, the daughter is holding a mop, the father is using a vacuum cleaner, and the son is wiping the furniture."}, {"s": "B", "t": "Picture 2: This picture shows the whole family cooking in the kitchen. The parents and the two children are cutting vegetables, and there are red peppers on the table. Everyone looks happy."}, {"s": "C", "t": "Picture 3: In this picture, the family is having dinner together around the table. They are talking and smiling. I think dinner is a good time for the family to share their day."}, {"s": "D", "t": "Picture 4: This picture shows the parents helping their children with homework at the study table. The children are doing exercises and the parents are explaining something to them."}, {"s": "A", "t": "Picture 5: In this picture, the family is gardening together. They are planting flowers, and I can see pots, a shovel, and gloves."}, {"s": "B", "t": "Picture 6: The last picture shows the family playing football in the park. They are running on the green grass and having fun together."}, {"s": "C", "t": "In my opinion, doing housework together is very good for children because they learn to be responsible and to help their parents."}, {"s": "D", "t": "I agree. I also believe cooking and eating together helps the family understand each other better."}, {"s": "A", "t": "I think playing football and gardening together are great because the family can relax and stay healthy."}, {"s": "B", "t": "From my point of view, helping children with homework shows that parents care about their children's studies."}, {"s": "C", "t": "The message is that family members should spend time together and help each other every day."}, {"s": "D", "t": "Yes. This reminds us to share housework and enjoy happy moments with our family. Thank you for listening!"}], "num": 1, "pictures": [{"caption": "Cleaning the house together", "file": "u1-p1-cleaning.jpg"}, {"caption": "Cooking together in the kitchen", "file": "u1-p2-cooking.jpg"}, {"caption": "Having dinner together", "file": "u1-p3-dinner.jpg"}, {"caption": "Helping with homework", "file": "u1-p4-homework.jpg"}, {"caption": "Gardening together", "file": "u1-p5-gardening.jpg"}, {"caption": "Playing football in the park", "file": "u1-p6-football.jpg"}], "short": "Family Life", "title": "Unit 1 — Family Life", "ideas": [{"text": "Sharing chores teaches children responsibility", "keywords": ["share chores", "responsibility", "teamwork"]}, {"text": "Cooking together brings the family closer", "keywords": ["cook together", "family bond", "healthy meals"]}, {"text": "Family meals are a time to talk and listen", "keywords": ["have dinner together", "share stories", "listen to each other"]}, {"text": "Helping with homework shows parents care", "keywords": ["support", "encourage", "do well at school"]}, {"text": "Gardening together is healthy and relaxing", "keywords": ["fresh air", "grow vegetables", "work outdoors"]}, {"text": "Playing sports together keeps the family fit and happy", "keywords": ["play football", "exercise", "have fun"]}], "structure": {"topic": "Family Life", "pics": 6}}, {"desc": "6 pictures: factory smoke, plastic in the sea, deforestation, beach clean-up, planting trees, reusable bags.", "id": "u2", "model": [{"s": "A", "t": "Picture 1: In the first picture, I can see a factory with thick black smoke. This is air pollution, and it is very bad for our health."}, {"s": "B", "t": "Picture 2: This picture shows hundreds of plastic bottles floating in the sea. Plastic pollution kills sea animals."}, {"s": "C", "t": "Picture 3: This picture shows deforestation. People cut down trees, and there are piles of wood and a bulldozer in the forest."}, {"s": "D", "t": "Picture 4: In this picture, a group of volunteers is cleaning the beach. They are wearing yellow gloves and carrying black rubbish bags."}, {"s": "A", "t": "Picture 5: This picture shows three people planting a young tree together. Planting trees helps to make the air cleaner."}, {"s": "B", "t": "Picture 6: The last picture shows reusable bags with vegetables and food inside. Using reusable bags helps to reduce plastic waste."}, {"s": "C", "t": "In my opinion, air pollution and plastic in the sea are the most serious problems because they affect our health and the life of animals."}, {"s": "D", "t": "I agree. I believe deforestation is also very dangerous because forests give us oxygen and homes for animals."}, {"s": "A", "t": "I think cleaning the beach and planting trees are good actions. Everyone can do them at the weekend."}, {"s": "B", "t": "From my point of view, using reusable bags is an easy way to protect the environment in our daily life."}, {"s": "C", "t": "The message is that we must stop polluting the Earth and start protecting it now."}, {"s": "D", "t": "Yes. This reminds us to reduce plastic, plant more trees, and keep our environment clean for the future. Thank you for listening!"}], "num": 2, "pictures": [{"caption": "Factory smoke — air pollution", "file": "u2-p1-factory-smoke.jpg"}, {"caption": "Plastic bottles in the sea", "file": "u2-p2-plastic-sea.jpg"}, {"caption": "Deforestation", "file": "u2-p3-deforestation.png"}, {"caption": "Cleaning the beach", "file": "u2-p4-beach-cleanup.jpg"}, {"caption": "Planting a tree", "file": "u2-p5-planting-tree.jpg"}, {"caption": "Reusable bags", "file": "u2-p6-reusable-bags.jpg"}], "short": "Humans and the Environment", "title": "Unit 2 — Humans and the Environment", "ideas": [{"text": "Factory smoke causes serious air pollution", "keywords": ["air pollution", "black smoke", "health problems"]}, {"text": "Plastic waste in the sea kills sea animals", "keywords": ["plastic bottles", "ocean pollution", "sea animals"]}, {"text": "Deforestation destroys the homes of animals", "keywords": ["cut down trees", "lose forests", "wildlife"]}, {"text": "Cleaning the beach helps protect the sea", "keywords": ["beach clean-up", "volunteers", "rubbish bags"]}, {"text": "Planting trees makes the air cleaner", "keywords": ["plant trees", "fresh air", "green future"]}, {"text": "Reusable bags help reduce plastic waste", "keywords": ["reusable bags", "reduce plastic", "go shopping"]}, {"text": "Everyone can help protect the environment", "keywords": ["small actions", "save energy", "live green"]}], "structure": {"topic": "Humans and the Environment", "pics": 6}}, {"desc": "7 pictures: American Idol, BLACKPINK in Hanoi, Anh Trai Say Hi, Rap Việt, Chèo, traditional music, Cải lương.", "id": "u3", "model": [{"s": "A", "t": "Picture 1: In the first picture, I can see the American Idol stage. The singers are standing in a line, and the judges are sitting in front of them."}, {"s": "B", "t": "Picture 2: This picture is a poster of the BLACKPINK 'BORN PINK' World Tour in Hanoi at My Dinh Stadium in 2023. Many fans went to the concert."}, {"s": "C", "t": "Picture 3: This picture shows the group 'Anh Trai Say Hi' performing on stage. It is a famous Vietnamese music show."}, {"s": "D", "t": "Picture 4: In this picture, the singers and judges of 'Rap Việt' are on stage. Rap is very popular with young people in Vietnam."}, {"s": "A", "t": "Picture 5: This picture shows Chèo, a traditional Vietnamese art. The actors are dancing with fans on a stage called 'The Essence of Vietnamese Chèo Art'."}, {"s": "B", "t": "Picture 6: In this picture, a traditional Vietnamese band in yellow ao dai is playing folk instruments like the dan nhi and the dan tranh."}, {"s": "C", "t": "Picture 7: The last picture shows Cải lương theatre. The actors are wearing ao dai, and I can see a stage mask. It is a beautiful traditional art of the South."}, {"s": "D", "t": "In my opinion, modern music shows like American Idol, BLACKPINK, and Rap Việt are exciting because they bring young people together."}, {"s": "A", "t": "I agree. But I also believe traditional music like Chèo, Cải lương, and folk music is very important because it shows Vietnamese culture."}, {"s": "B", "t": "I think young people should enjoy both modern and traditional music. We can listen to pop and rap, and we can also learn about our traditional arts."}, {"s": "C", "t": "The message is that music connects people, and we should enjoy modern music while keeping our traditional music alive."}, {"s": "D", "t": "Yes. This reminds us to respect our culture and to share Vietnamese music with the world. Thank you for listening!"}], "num": 3, "pictures": [{"caption": "American Idol stage", "file": "u3-p1-american-idol.jpg"}, {"caption": "BLACKPINK concert in Hanoi", "file": "u3-p2-blackpink-hanoi.jpg"}, {"caption": "Anh Trai Say Hi show", "file": "u3-p3-anh-trai-say-hi.jpg"}, {"caption": "Rap Việt show", "file": "u3-p4-rap-viet.jpg"}, {"caption": "Chèo — traditional theatre", "file": "u3-p5-cheo.jpg"}, {"caption": "Traditional Vietnamese music", "file": "u3-p6-traditional-music.jpg"}, {"caption": "Cải lương theatre", "file": "u3-p7-cai-luong.jpg"}], "short": "Music", "title": "Unit 3 — Music", "ideas": [{"text": "Talent shows help young singers become famous", "keywords": ["talent show", "singing contest", "judges"]}, {"text": "Big concerts bring fans together", "keywords": ["concert", "stadium", "live music"]}, {"text": "Music shows are popular with young people", "keywords": ["pop music", "rap", "TV shows"]}, {"text": "Rap gives young people a voice", "keywords": ["rap", "lyrics", "express feelings"]}, {"text": "Chèo is a beautiful traditional theatre of Vietnam", "keywords": ["Chèo", "traditional theatre", "folk art"]}, {"text": "Traditional music keeps Vietnamese culture alive", "keywords": ["folk instruments", "ao dai", "heritage"]}, {"text": "Cải lương tells old stories through music", "keywords": ["Cải lương", "stage", "traditional stories"]}], "structure": {"topic": "Music", "pics": 7}}, {"desc": "6 pictures: volunteer signs, park clean-up, mangrove planting for children, donation table, orphanage visit, elderly care.", "id": "u4", "model": [{"s": "A", "t": "Picture 1: In the first picture, I can see a group of young volunteers holding signs that say 'VOLUNTEER', 'Save the World', and 'NO! PLASTIC & FOAM'."}, {"s": "B", "t": "Picture 2: This picture shows volunteers in green shirts picking up rubbish in the park. They want to keep the park clean."}, {"s": "C", "t": "Picture 3: In this picture, children are receiving young trees at a tree-planting ceremony for the project 'Forests for Children' by Save the Children."}, {"s": "D", "t": "Picture 4: This picture shows a donation table with a 'Donation' sign, bread, canned food, and clothes for people in need."}, {"s": "A", "t": "Picture 5: In this picture, volunteers in yellow shirts are visiting an orphanage. They are giving gifts and playing with the children there."}, {"s": "B", "t": "Picture 6: The last picture shows young volunteers helping an old woman to colour and draw at a nursing home."}, {"s": "C", "t": "In my opinion, volunteering is very meaningful because it helps poor people, children, and old people in our community."}, {"s": "D", "t": "I agree. I believe cleaning the park and planting trees also make our town a better place to live."}, {"s": "A", "t": "I think donating food and clothes is an easy way to help. Everyone can give something, even a small thing."}, {"s": "B", "t": "From my point of view, visiting orphanages and nursing homes is important because lonely people need love and care."}, {"s": "C", "t": "The message is that small kind actions can make a big difference in our community."}, {"s": "D", "t": "Yes. This reminds us to be kind, to help others, and to build a better community together. Thank you for listening!"}], "num": 4, "pictures": [{"caption": "Volunteers with signs", "file": "u4-p1-volunteer-signs.jpg"}, {"caption": "Cleaning the park", "file": "u4-p2-park-cleanup.jpg"}, {"caption": "Planting mangrove trees for children", "file": "u4-p3-mangrove-children.png"}, {"caption": "Donation table", "file": "u4-p4-donation.jpg"}, {"caption": "Volunteers at an orphanage", "file": "u4-p5-orphanage.jpg"}, {"caption": "Helping elderly people", "file": "u4-p6-elderly-care.png"}], "short": "For a Better Community", "title": "Unit 4 — For a Better Community", "ideas": [{"text": "Volunteering makes the community a better place", "keywords": ["volunteer", "help others", "community"]}, {"text": "Cleaning the park keeps our town beautiful", "keywords": ["pick up rubbish", "clean park", "green town"]}, {"text": "Planting trees gives children a green future", "keywords": ["plant trees", "mangrove forest", "children"]}, {"text": "Donating food and clothes helps people in need", "keywords": ["donate", "food", "clothes"]}, {"text": "Visiting orphanages brings love to children", "keywords": ["orphanage", "gifts", "play with children"]}, {"text": "Caring for old people shows respect", "keywords": ["elderly care", "nursing home", "respect"]}], "structure": {"topic": "For a Better Community", "pics": 6}}];
+const USEFUL = [{"group": "Describing pictures", "lines": ["In the first / second / next / last picture, I can see…", "This picture shows…", "In the background, there is / are…", "In the foreground, there is / are…", "The people in this picture are… (+ V-ing)"]}, {"group": "Giving opinions", "lines": ["In my opinion…", "I believe… because…", "I think it is important to…", "From my point of view…", "I agree with you. / I don't quite agree because…"]}, {"group": "Stating the message", "lines": ["The message is…", "This reminds us to…", "We should…", "The pictures teach us that…"]}];
+const FOOTER = "✍️ Created by Mrs. Thanh Giang — Giáo viên tiếng Anh, Trường THPT Chuyên Thoại Ngọc Hầu, tỉnh An Giang";
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+const main = document.getElementById("main");
+let curUnit = -1;
+let captionsOn = false;
+
+function stopAll(){
+  stopSpeech();
+  stopPrep(); stopPres();
+}
+function showScreen(html){
+  stopAll();
+  main.innerHTML = '<section class="screen active"><div class="wrap">' + html + "</div></section>";
+  const sc = main.querySelector(".screen");
+  if(sc) sc.scrollTop = 0;
+  window.scrollTo(0,0);
+  updateScrollBtn();
+}
+function goHome(){ renderHome(); }
+function scrollToggle(){
+  const sc = main.querySelector(".screen");
+  if(!sc) return;
+  if(sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 10){ sc.scrollTo({top:0, behavior:"smooth"}); }
+  else { sc.scrollTo({top:sc.scrollHeight, behavior:"smooth"}); }
+}
+function updateScrollBtn(){
+  const sc = main.querySelector(".screen");
+  const btn = document.getElementById("scrollBtn");
+  if(!sc || !btn) return;
+  btn.textContent = (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 10) ? "\u2191" : "\u2193";
+}
+document.addEventListener("scroll", function(){ updateScrollBtn(); }, true);
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  curUnit = -1;
+  let cards = "";
+  UNITS.forEach(function(u, i){
+    cards += "<button class='entry' onclick='openUnit(" + i + ")'><span class='t'>" + esc(u.title) + "</span>" +
+      "<span class='d'>" + u.pictures.length + " pictures — " + esc(u.desc) + "</span></button>";
+  });
+  const html =
+    "<h1>Speaking Test Practice — Grade 10</h1>" +
+    "<p class='sub'>Group picture discussion &bull; Units 1–4 &bull; Global Success 10</p>" +
+    "<div class='banner'>🇻🇳 <b>Luyện nói cho bài kiểm tra Speaking cuối kì — lớp 10.</b> Nhóm 3–4 bạn, bốc thăm 1 bộ tranh, chuẩn bị 1 phút, trình bày 4–6 phút. Bấm <b>🎲 Bốc thăm</b> để luyện như thi thật!</div>" +
+    "<button class='btn teal' style='font-size:1.35rem;padding:16px 28px' onclick='drawUnit()'>🎲 Bốc thăm — Draw a picture set</button>" +
+    "<div class='card'><h2 style='margin-top:0'>Exam rules</h2><ol class='steps'>" +
+    "<li>Work in a group of <b>3–4 students</b> (by desk). Each group draws <b>one picture set</b> from a unit. <b>No changing</b> after the draw.</li>" +
+    "<li>Group 1 draws, then has <b>1 minute to prepare</b> — <b>NO books / phones</b>. Then the group presents for <b>4–6 minutes</b>.</li>" +
+    "<li>While Group 1 presents, Group 2 draws and prepares. The next groups do the same.</li>" +
+    "<li>Each student must <b>describe 1–2 pictures</b> so the group describes <b>ALL</b> the pictures, and <b>give an opinion / message</b> from the pictures.</li>" +
+    "<li>The teacher may ask extra questions about the pictures.</li>" +
+    "</ol>" +
+    "<p><b>Marking — 2.0 points per student:</b> describing pictures 0.5 &bull; opinions / message 0.5 &bull; pronunciation 0.5 &bull; language &amp; grammar 0.5.</p></div>" +
+    "<h2>Choose a unit to practise</h2>" + cards +
+    "<div class='card'><h2 style='margin-top:0'>How to practise</h2><ol class='steps'>" +
+    "<li>Tap <b>🎲 Bốc thăm</b> (or choose a unit below) to get your picture set.</li>" +
+    "<li>Start the <b>1:00 prep timer</b> — plan who describes which picture. No books or phones!</li>" +
+    "<li>Start the <b>presentation timer</b> and speak for <b>4–6 minutes</b>. Captions are hidden — tap <b>Show captions</b> only if you are stuck.</li>" +
+    "<li>Read the <b>Structure</b>, <b>Useful Language</b> and <b>Ideas</b>, then check the <b>Model Discussion</b> only after you have spoken.</li>" +
+    "<li>Finish with the <b>Report Card</b> to score yourself out of 2.0.</li>" +
+    "</ol></div>";
+  showScreen(html);
+}
+
+/* ---------- DRAW ---------- */
+function drawUnit(){
+  const i = Math.floor(Math.random() * UNITS.length);
+  openUnit(i);
+}
+
+/* ---------- UNIT SCREEN ---------- */
+function openUnit(i){
+  curUnit = i;
+  captionsOn = false;
+  const u = UNITS[i];
+  let pics = "";
+  u.pictures.forEach(function(p, idx){
+    pics += "<figure class='pic'><img src='images/" + esc(p.file) + "' alt='Picture " + (idx+1) + "' loading='lazy'>" +
+      "<div class='num'>Picture " + (idx+1) + "</div>" +
+      "<figcaption class='cap hidden'>" + esc(p.caption) + "</figcaption></figure>";
+  });
+  let langHtml = "<div class='lang'>";
+  USEFUL.forEach(function(g){
+    langHtml += "<h4>" + esc(g.group) + "</h4><ul>";
+    g.lines.forEach(function(l){ langHtml += "<li>" + esc(l) + "</li>"; });
+    langHtml += "</ul>";
+  });
+  langHtml += "</div>";
+  const st = u.structure;
+  const structHtml =
+    "<div class='card'><h2 style='margin-top:0'>🧱 Structure — how to present as a group</h2><ol class='steps'>" +
+    "<li><b>Step 1 — Introduction</b> (1 student): &ldquo;Good morning/afternoon, everyone. Today, our group is going to talk about " + esc(st.topic) + ". We have " + st.pics + " pictures to describe.&rdquo;</li>" +
+    "<li><b>Step 2 — Describing the pictures</b> (each student describes 1–2 pictures): &ldquo;In the first picture, I can see… / This picture shows…&rdquo;</li>" +
+    "<li><b>Step 3 — Opinions</b> (each student gives an opinion about the pictures they described): &ldquo;In my opinion, … / I believe … because…&rdquo;</li>" +
+    "<li><b>Step 4 — Message &amp; conclusion</b> (1 student): &ldquo;In conclusion, the message of these pictures is… / These pictures remind us to… Thank you for listening.&rdquo;</li>" +
+    "</ol>" +
+    "<div class='taskbox'>Group of 3–4 students. Each student describes 1–2 pictures. Total time: 4–6 minutes.</div></div>";
+  let ideasHtml = "<div class='card'><h2 style='margin-top:0'>💡 Ideas</h2><ul style='margin-left:22px'>";
+  u.ideas.forEach(function(it){
+    ideasHtml += "<li>" + esc(it.text) + " <span class='toplink'>(" + it.keywords.map(esc).join(", ") + ")</span></li>";
+  });
+  ideasHtml += "</ul></div>";
+  let dlg = "";
+  u.model.forEach(function(turn){
+    dlg += "<div class='turn " + esc(turn.s) + "'><b>Student " + esc(turn.s) + "</b>" + esc(turn.t) + "</div>";
+  });
+  const html =
+    "<button class='btn ghost small' onclick='goHome()'>&larr; Back to Home</button>" +
+    "<h1>" + esc(u.title) + "</h1>" +
+    "<p class='sub'>" + u.pictures.length + " pictures &bull; Group of 3–4 students &bull; Prepare 1 minute &bull; Present 4–6 minutes</p>" +
+    "<button class='btn teal' onclick='drawUnit()'>🎲 Bốc thăm lại — Draw again</button>" +
+    "<div class='card'><h2 style='margin-top:0'>⏱ Timers</h2><div class='timers'>" +
+      "<div class='timerbox'><h3>Preparation — 1:00</h3>" +
+        "<div class='timer' id='prepDisp'>1:00</div>" +
+        "<div class='tstatus' id='prepStatus'>Plan who describes which picture.</div>" +
+        "<div><button class='btn teal small' id='prepStart' onclick='prepToggle()'>Start</button>" +
+        "<button class='btn ghost small' onclick='prepReset()'>Reset</button></div></div>" +
+      "<div class='timerbox'><h3>Presentation — 0:00 to 6:00</h3>" +
+        "<div class='timer' id='presDisp'>0:00</div>" +
+        "<div class='tstatus' id='presStatus'>Speak for 4–6 minutes.</div>" +
+        "<div><button class='btn teal small' id='presStart' onclick='presToggle()'>Start</button>" +
+        "<button class='btn ghost small' onclick='presReset()'>Reset</button></div></div>" +
+    "</div></div>" +
+    "<div class='card'><h2 style='margin-top:0'>🖼 Pictures — describe them all</h2>" +
+    "<button class='btn' id='capBtn' onclick='toggleCaptions()'>Show captions</button> " +
+    "<span class='toplink'>Captions are hidden — just like the real test. Show them only if you are stuck.</span>" +
+    "<div class='grid'>" + pics + "</div></div>" +
+    structHtml +
+    "<div class='card'><h2 style='margin-top:0'>💬 Useful Language</h2>" + langHtml + "</div>" +
+    ideasHtml +
+    "<div class='card'><h2 style='margin-top:0'>🎭 Model Discussion — group of 4 (A, B, C, D)</h2>" +
+    "<button class='btn' id='modelBtn' onclick='toggleModel()'>Show Model</button> " +
+    "<button class='btn teal' id='listenBtn' onclick='listenModel()'>🔊 Listen</button> " +
+    "<button class='btn ghost' onclick='stopSpeech()'>■ Stop</button>" +
+    "<div id='modelBox' class='dlg hidden'>" + dlg + "</div></div>" +
+    "<button class='btn teal' style='font-size:1.3rem' onclick='renderReport()'>📋 Report Card — score yourself /2.0</button>" +
+    "<div class='navrow'><button class='btn ghost' onclick='goHome()'>&larr; Home</button>" +
+    "<button class='btn' onclick='drawUnit()'>🎲 Draw another unit &rarr;</button></div>";
+  showScreen(html);
+  resetPrep(); resetPres();
+}
+
+function toggleCaptions(){
+  captionsOn = !captionsOn;
+  const caps = document.querySelectorAll(".pic .cap");
+  caps.forEach(function(c){ c.classList.toggle("hidden", !captionsOn); });
+  const btn = document.getElementById("capBtn");
+  if(btn) btn.textContent = captionsOn ? "Hide captions" : "Show captions";
+}
+function toggleModel(){
+  const box = document.getElementById("modelBox");
+  const btn = document.getElementById("modelBtn");
+  if(!box || !btn) return;
+  const hidden = box.classList.toggle("hidden");
+  btn.textContent = hidden ? "Show Model" : "Hide Model";
+}
+
+/* ---------- TIMERS ---------- */
+let prepInt = null, prepSec = 60, prepRunning = false;
+let presInt = null, presSec = 0, presRunning = false, presMinShown = false;
+function fmt(s){
+  const m = Math.floor(s/60), r = s%60;
+  return m + ":" + (r<10 ? "0" : "") + r;
+}
+function beep(times){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    const ctx = new AC();
+    for(let k = 0; k < (times || 2); k++){
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = 880;
+      const t0 = ctx.currentTime + k*0.35;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.25, t0+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+0.3);
+      o.start(t0); o.stop(t0+0.32);
+    }
+  }catch(e){}
+}
+function updatePrep(){
+  const d = document.getElementById("prepDisp");
+  if(d){ d.textContent = fmt(prepSec); d.classList.toggle("low", prepSec <= 10 && prepSec > 0); }
+}
+function prepTick(){
+  if(prepSec > 0) prepSec--;
+  updatePrep();
+  if(prepSec <= 0){
+    stopPrep();
+    const st = document.getElementById("prepStatus");
+    if(st) st.textContent = "⏰ Time's up — start speaking!";
+    beep(3);
+  }
+}
+function prepToggle(){
+  if(prepRunning){ stopPrep(); return; }
+  if(prepSec <= 0) prepSec = 60;
+  prepRunning = true;
+  const btn = document.getElementById("prepStart");
+  if(btn) btn.textContent = "Pause";
+  prepInt = setInterval(prepTick, 1000);
+}
+function stopPrep(){
+  prepRunning = false;
+  if(prepInt){ clearInterval(prepInt); prepInt = null; }
+  const btn = document.getElementById("prepStart");
+  if(btn) btn.textContent = "Start";
+}
+function prepReset(){
+  stopPrep();
+  prepSec = 60;
+  updatePrep();
+  const st = document.getElementById("prepStatus");
+  if(st) st.textContent = "Plan who describes which picture.";
+}
+function resetPrep(){ prepReset(); }
+
+function updatePres(){
+  const d = document.getElementById("presDisp");
+  if(d){
+    d.textContent = fmt(presSec);
+    d.classList.toggle("low", presSec >= 360);
+    d.classList.toggle("ok", presSec >= 240 && presSec < 360);
+  }
+}
+function presTick(){
+  presSec++;
+  updatePres();
+  if(presSec === 240){
+    presMinShown = true;
+    const st = document.getElementById("presStatus");
+    if(st) st.textContent = "✅ Minimum time reached (4:00) — you may finish.";
+  }
+  if(presSec >= 360){
+    stopPres();
+    const st = document.getElementById("presStatus");
+    if(st) st.textContent = "⏰ Time's up! (6:00)";
+    beep(3);
+  }
+}
+function presToggle(){
+  if(presRunning){ stopPres(); return; }
+  if(presSec >= 360) presSec = 0;
+  presRunning = true;
+  const btn = document.getElementById("presStart");
+  if(btn) btn.textContent = "Pause";
+  presInt = setInterval(presTick, 1000);
+}
+function stopPres(){
+  presRunning = false;
+  if(presInt){ clearInterval(presInt); presInt = null; }
+  const btn = document.getElementById("presStart");
+  if(btn) btn.textContent = "Start";
+}
+function presReset(){
+  stopPres();
+  presSec = 0; presMinShown = false;
+  updatePres();
+  const st = document.getElementById("presStatus");
+  if(st) st.textContent = "Speak for 4–6 minutes.";
+}
+function resetPres(){ presReset(); }
+
+/* ---------- MODEL LISTEN (speechSynthesis, en-GB) ---------- */
+let speakIdx = -1, speaking = false;
+function pickVoice(){
+  try{
+    const vs = window.speechSynthesis.getVoices() || [];
+    for(let i = 0; i < vs.length; i++){
+      if(vs[i].lang && vs[i].lang.toLowerCase().indexOf("en-gb") === 0) return vs[i];
+    }
+    return null;
+  }catch(e){ return null; }
+}
+function speakTurn(){
+  if(curUnit < 0) { speaking = false; return; }
+  const model = UNITS[curUnit].model;
+  if(speakIdx >= model.length){ speaking = false; speakIdx = -1; return; }
+  if(!("speechSynthesis" in window)){ speaking = false; speakIdx = -1; return; }
+  const turn = model[speakIdx];
+  const ut = new SpeechSynthesisUtterance("Student " + turn.s + ". " + turn.t);
+  ut.lang = "en-GB";
+  ut.rate = 0.95;
+  const v = pickVoice();
+  if(v) ut.voice = v;
+  ut.onend = function(){ speakIdx++; speakTurn(); };
+  ut.onerror = function(){ speaking = false; speakIdx = -1; };
+  window.speechSynthesis.speak(ut);
+}
+function listenModel(){
+  if(curUnit < 0) return;
+  if(!("speechSynthesis" in window)){
+    alert("Speech synthesis is not available in this browser. Please open the page in Chrome.");
+    return;
+  }
+  stopSpeech();
+  speaking = true;
+  speakIdx = 0;
+  speakTurn();
+}
+function stopSpeech(){
+  try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
+  speaking = false;
+  speakIdx = -1;
+}
+
+/* ---------- REPORT CARD (self-assessment, /2.0, no storage) ---------- */
+const CRITERIA = [
+  {id:"c1", t:"Describing pictures", d:"Each student described 1–2 pictures, and the group described ALL the pictures.", pts:0.5},
+  {id:"c2", t:"Opinions / message", d:"Each student gave an opinion / message from the pictures.", pts:0.5},
+  {id:"c3", t:"Pronunciation", d:"Clear pronunciation; the teacher and classmates could understand you.", pts:0.5},
+  {id:"c4", t:"Language use & grammar", d:"Good vocabulary and correct grammar for the topic.", pts:0.5}
+];
+const SCORE_VAL = {yes:1, partly:0.5, no:0};
+let scores = {c1:null, c2:null, c3:null, c4:null};
+function renderReport(){
+  scores = {c1:null, c2:null, c3:null, c4:null};
+  let blocks = "";
+  CRITERIA.forEach(function(c){
+    blocks += "<div class='crit'><div class='ct'>" + esc(c.t) + " — 0.5</div>" +
+      "<div class='cd'>" + esc(c.d) + "</div>" +
+      "<span class='seg' id='seg-" + c.id + "'>" +
+      "<button data-c='" + c.id + "' data-v='yes' onclick='setScore(\"" + c.id + "\",\"yes\")'>Yes</button>" +
+      "<button data-c='" + c.id + "' data-v='partly' onclick='setScore(\"" + c.id + "\",\"partly\")'>Partly</button>" +
+      "<button data-c='" + c.id + "' data-v='no' onclick='setScore(\"" + c.id + "\",\"no\")'>No</button>" +
+      "</span></div>";
+  });
+  const unitName = curUnit >= 0 ? esc(UNITS[curUnit].title) : "Picture discussion";
+  const html =
+    "<button class='btn ghost small' onclick='" + (curUnit >= 0 ? "openUnit(" + curUnit + ")" : "goHome()") + "'>&larr; Back</button>" +
+    "<h1>Report Card — Self-assessment</h1>" +
+    "<p class='sub'>" + unitName + " &bull; Official marking: 4 criteria &times; 0.5 = 2.0 points</p>" +
+    blocks +
+    "<div class='card'><div class='score' id='totalScore'>— <small>/ 2.0</small></div>" +
+    "<div class='advice' id='adviceBox'>Tick Yes / Partly / No for each criterion to see your score.</div></div>" +
+    "<div class='navrow'><button class='btn ghost' onclick='" + (curUnit >= 0 ? "openUnit(" + curUnit + ")" : "goHome()") + "'>&larr; Back</button>" +
+    "<button class='btn' onclick='goHome()'>Home</button></div>";
+  showScreen(html);
+}
+function calcTotal(){
+  let total = 0, done = 0;
+  CRITERIA.forEach(function(c){
+    if(scores[c.id]){
+      total += c.pts * SCORE_VAL[scores[c.id]];
+      done++;
+    }
+  });
+  return {total: total, done: done};
+}
+function adviceFor(total, done){
+  if(done < 4) return "Tick all 4 criteria to see your full score and advice.";
+  if(total >= 2) return "Excellent! You are ready for the test. Keep it up!";
+  if(total >= 1.5) return "Very good! Practise the weaker points once more before the test.";
+  if(total >= 1) return "Good start. Practise describing all the pictures and giving clear opinions.";
+  if(total >= 0.5) return "Keep practising. Use the Useful Language and listen to the model again.";
+  return "Keep practising. Use the Useful Language, listen to the model, and try again with your group.";
+}
+function setScore(cid, val){
+  scores[cid] = val;
+  const seg = document.getElementById("seg-" + cid);
+  if(seg){
+    const btns = seg.querySelectorAll("button");
+    btns.forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-v") === val); });
+  }
+  const r = calcTotal();
+  const tot = document.getElementById("totalScore");
+  if(tot) tot.innerHTML = r.total.toFixed(2).replace(/\.?0+$/, "") + " <small>/ 2.0</small>";
+  const adv = document.getElementById("adviceBox");
+  if(adv) adv.textContent = adviceFor(r.total, r.done);
+}
+
+/* ---------- init ---------- */
+renderHome();
+</script>
+</body>
+</html>
